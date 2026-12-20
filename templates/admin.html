@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Admin · FindIt{% endblock %}
+{% block content %}<div class="dashboard-head"><div><div class="eyebrow">ADMINISTRATION</div><h1>Community overview<span>.</span></h1><p class="muted">Review user accounts and manage reports.</p></div></div>
+<div class="metric-grid"><div class="metric"><span>REGISTERED USERS</span><b>{{ users|length }}</b></div><div class="metric"><span>TOTAL REPORTS</span><b>{{ items|length }}</b></div><div class="metric"><span>ACTIVE REPORTS</span><b>{{ items|rejectattr('is_resolved')|list|length }}</b></div></div>
+<div class="section-heading"><div><div class="eyebrow">REPORT MODERATION</div><h2>All submitted items</h2></div></div>
+<div class="table-card"><div class="table-head"><span>ITEM</span><span>OWNER</span><span>TYPE</span><span>ACTION</span></div>{% for item in items %}<div class="table-row"><span class="table-item"><b>{{ item.title }}</b></span><span>{{ item.owner.name }}</span><span>{{ item.status }}</span><span><form method="post" action="{{ url_for('delete_item', item_id=item.id) }}" data-confirm="Delete this report permanently?"><button class="link-button danger-text">Delete</button></form></span></div>{% else %}<div class="empty-state">No reports to moderate.</div>{% endfor %}</div>
+{% endblock %}

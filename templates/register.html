@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Create account · FindIt{% endblock %}
+{% block content %}<div class="auth-wrap"><div class="auth-aside"><div class="eyebrow">A LITTLE HELP GOES A LONG WAY</div><h1>Good things<br>find their way<br><span>back.</span></h1><p>Join a community that helps lost belongings find their people.</p><div class="auth-emoji">🎒　🔑　📱</div></div><form class="form-card" method="post"><div class="eyebrow">CREATE YOUR ACCOUNT</div><h2>Welcome to FindIt</h2><p class="muted">Start helping things find their way home.</p>
+<label>Full name<input name="name" required maxlength="100" placeholder="Your name"></label>
+<label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+<label>Phone (optional)<input name="phone" type="tel" placeholder="Contact number"></label>
+<label>Password<input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></label>
+<button class="btn btn-full" type="submit">Create account →</button><p class="form-foot">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p></form></div>{% endblock %}

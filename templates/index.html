@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% block title %}FindIt — Lost things, found connections{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> COMMUNITY-POWERED LOST & FOUND</div>
+    <h1>Lost something?<br><span>Let's find it.</span></h1>
+    <p class="hero-text">A smarter way to reconnect people with the things that matter. Report an item, let AI look for visual matches, and bring it home.</p>
+    <div class="hero-actions">
+      {% if current_user.is_authenticated %}
+        <a class="btn" href="{{ url_for('report_item', status='lost') }}">Report a lost item <span>→</span></a>
+        <a class="btn btn-light" href="{{ url_for('report_item', status='found') }}">I found something</a>
+      {% else %}
+        <a class="btn" href="{{ url_for('register') }}">Get started free <span>→</span></a>
+        <a class="btn btn-light" href="{{ url_for('login') }}">Log in</a>
+      {% endif %}
+    </div>
+    <div class="hero-note"><span>✦</span> AI-assisted image matching</div>
+  </div>
+  <div class="hero-art">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="floating-card card-wallet"><span class="item-emoji">👛</span><div><b>Wallet</b><small>Possible match found</small></div><span class="match-dot">✓</span></div>
+    <div class="finder-circle"><div class="finder-glass">⌕</div><div class="sparkle s1">✦</div><div class="sparkle s2">✧</div></div>
+    <div class="floating-card card-keys"><span class="item-emoji">🔑</span><div><b>Keys</b><small>Searching nearby</small></div></div>
+    <div class="art-caption">One upload can make<br>a meaningful connection.</div>
+  </div>
+</section>
+<section class="stats-row"><div><b>01</b><span>Report an item</span></div><div><b>02</b><span>AI finds similarities</span></div><div><b>03</b><span>Reconnect safely</span></div></section>
+<section class="section-block">
+  <div class="section-heading"><div><div class="eyebrow">RECENT COMMUNITY REPORTS</div><h2>Items looking for a way home</h2></div><a class="text-link" href="{{ url_for('register') }}">Join the community →</a></div>
+  <div class="item-grid">
+  {% for item in recent_items %}
+    <a class="item-card" href="{{ url_for('item_details', item_id=item.id) }}">
+      {% if item.image_filename %}<img src="{{ url_for('uploaded_file', filename=item.image_filename) }}" alt="{{ item.title }}">{% else %}<div class="image-placeholder">⌕</div>{% endif %}
+      <div class="item-card-body"><span class="tag {{ item.status }}">{{ item.status }}</span><h3>{{ item.title }}</h3><p>⌖ {{ item.location }}</p><small>{{ item.category }}</small></div>
+    </a>
+  {% else %}<div class="empty-state">No reports yet. Be the first to add one.</div>{% endfor %}
+  </div>
+</section>
+<section class="how-section"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>From lost to found in three steps</h2><div class="how-grid">
+  <div class="how-card"><span class="how-icon">↥</span><h3>Share the details</h3><p>Upload a photo and tell the community what went missing or what you found.</p></div>
+  <div class="how-card"><span class="how-icon">✧</span><h3>Let AI compare</h3><p>Our matching engine compares image features, categories and descriptions.</p></div>
+  <div class="how-card"><span class="how-icon">♡</span><h3>Make a connection</h3><p>Review possible matches and contact the reporter to verify the item.</p></div>
+</div></section>
+{% endblock %}

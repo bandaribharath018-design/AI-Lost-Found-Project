@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Report {{ status }} item · FindIt{% endblock %}
+{% block content %}<div class="form-page"><div class="eyebrow">{{ 'HELP US FIND IT' if status == 'lost' else 'YOU FOUND SOMETHING' }}</div><h1>Report a {{ status }} item<span>.</span></h1><p class="muted">The more details you share, the better the chance of making a match.</p>
+<form class="form-card wide-form" method="post" enctype="multipart/form-data">
+<div class="form-grid"><label>Item name<input name="title" required maxlength="140" placeholder="e.g. Black HP laptop"></label>
+<label>Category<select name="category"><option>Electronics</option><option>Accessories</option><option>Wallet / ID</option><option>Keys</option><option>Bags</option><option>Clothing</option><option>Books / Stationery</option><option>Other</option></select></label>
+<label class="full-field">Description<textarea name="description" required rows="4" placeholder="Describe colour, brand, marks, case, stickers or other identifying details..."></textarea></label>
+<label>Last seen / found location<input name="location" required placeholder="e.g. Library, Block A"></label>
+<label>Date<input name="event_date" type="date"></label>
+<label>Contact detail (optional)<input name="contact" placeholder="Phone or preferred contact"></label>
+<label>Photo (PNG, JPG, WEBP)<input name="image" type="file" accept="image/png,image/jpeg,image/webp" data-image-input><small class="field-help">A clear photo helps AI compare similar items. Max 8 MB.</small></label>
+<div class="upload-preview full-field" data-preview>Image preview will appear here after you choose a photo.</div></div>
+<button class="btn" type="submit">Submit {{ status }} report →</button><a class="cancel-link" href="{{ url_for('dashboard') }}">Cancel</a>
+</form></div>{% endblock %}
